@@ -286,6 +286,13 @@ button:focus-visible {
   transform: translateY(-2px);
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .btn-icon {
   width: 18px;
   height: 18px;
@@ -1269,6 +1276,12 @@ button:focus-visible {
   min-height: 1.2em;
   font-size: 0.8rem;
   color: var(--emerald);
+}
+
+.form-feedback a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 /* Footer */

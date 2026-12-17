@@ -219,40 +219,103 @@
     });
   });
 
-  // Contact form client-side composer
+  // Contact form (Web3Forms + WhatsApp/Copy helpers)
   const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn') || contactForm?.querySelector('button[type="submit"]');
   const sendWhatsAppBtn = document.getElementById('sendWhatsAppBtn');
   const copyMessageBtn = document.getElementById('copyMessageBtn');
   const formFeedback = document.getElementById('formFeedback');
 
-  function getContactPayload() {
+  function setFeedback(message, color = 'var(--emerald)') {
+    if (!formFeedback) return;
+    formFeedback.style.color = color;
+    formFeedback.textContent = message;
+  }
+
+  function showErrorFeedback() {
+    if (!formFeedback) return;
+    formFeedback.style.color = '#f87171';
+    formFeedback.textContent = '';
+
+    const emailLink = document.createElement('a');
+    emailLink.href = 'mailto:saadsattar925@gmail.com';
+    emailLink.textContent = 'saadsattar925@gmail.com';
+
+    const waLink = document.createElement('a');
+    waLink.href = 'https://wa.me/923082334744';
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.textContent = 'WhatsApp';
+
+    formFeedback.append(
+      'Unable to send right now. Please email ',
+      emailLink,
+      ' or reach out via ',
+      waLink,
+      '.'
+    );
+  }
+
+  function getContactPayload({ requireEmail = false } = {}) {
     const name = document.getElementById('senderName')?.value.trim() || '';
+    const email = document.getElementById('senderEmail')?.value.trim() || '';
     const subject = document.getElementById('senderSubject')?.value.trim() || '';
     const message = document.getElementById('senderMessage')?.value.trim() || '';
 
-    if (!name || !subject || !message) {
-      if (formFeedback) {
-        formFeedback.style.color = '#f59e0b';
-        formFeedback.textContent = 'Please fill in your name, subject, and message first.';
+    if (requireEmail) {
+      if (!name || !email || !message) {
+        setFeedback('Please fill in your name, email, and message first.', '#f59e0b');
+        return null;
       }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFeedback('Please enter a valid email address.', '#f59e0b');
+        return null;
+      }
+    } else if (!name || !subject || !message) {
+      setFeedback('Please fill in your name, subject, and message first.', '#f59e0b');
       return null;
     }
-    if (formFeedback) {
-      formFeedback.style.color = 'var(--emerald)';
-    }
-    return { name, subject, message };
+
+    setFeedback('');
+    return { name, email, subject, message };
   }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (event) => {
+    contactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const payload = getContactPayload();
+      const payload = getContactPayload({ requireEmail: true });
       if (!payload) return;
-      const body = `Hi Muhammad Saad Sattar,\n\nName: ${payload.name}\n\n${payload.message}`;
-      const mailto = `mailto:saadsattar925@gmail.com?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      if (formFeedback) {
-        formFeedback.textContent = 'Opening your default email client...';
+
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Send via Email';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      setFeedback('Sending your message...', 'var(--cyan)');
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success === true) {
+          setFeedback('Message sent! Thank you for reaching out — I will reply soon.', 'var(--emerald)');
+          showToast('Message sent successfully!');
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch {
+        showErrorFeedback();
+        showToast('Could not send message. Please try email or WhatsApp.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
       }
     });
   }
@@ -264,9 +327,7 @@
       const text = `Hi Saad, I'm ${payload.name}.\nSubject: ${payload.subject}\n\n${payload.message}`;
       const waUrl = `https://wa.me/923082334744?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
-      if (formFeedback) {
-        formFeedback.textContent = 'Launching WhatsApp chat with your message...';
-      }
+      setFeedback('Launching WhatsApp chat with your message...');
     });
   }
 
@@ -274,12 +335,11 @@
     copyMessageBtn.addEventListener('click', async () => {
       const payload = getContactPayload();
       if (!payload) return;
-      const formatted = `To: saadsattar925@gmail.com\nSubject: ${payload.subject}\nFrom: ${payload.name}\n\n${payload.message}`;
+      const fromLine = payload.email ? `${payload.name} (${payload.email})` : payload.name;
+      const formatted = `To: saadsattar925@gmail.com\nSubject: ${payload.subject}\nFrom: ${fromLine}\n\n${payload.message}`;
       try {
         await copyText(formatted);
-        if (formFeedback) {
-          formFeedback.textContent = 'Formatted message copied to clipboard!';
-        }
+        setFeedback('Formatted message copied to clipboard!');
         showToast('Message copied to clipboard');
       } catch {
         showToast('Unable to copy message');

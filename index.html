@@ -653,14 +653,24 @@
             </div>
           </div>
 
-          <!-- Client-Side Message Composer -->
-          <form class="contact-form glass-card reveal" id="contactForm" novalidate>
+          <!-- Web3Forms Contact Form -->
+          <form class="contact-form glass-card reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="b44f823a-e635-48ee-b779-d409dd062fe4" />
+            <input type="hidden" name="subject" value="New Message from Portfolio Website" />
+            <input type="hidden" name="from_name" value="Saad Portfolio Contact Form" />
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
             <h3 class="card-heading">Send a Quick Message</h3>
             <p class="form-hint">Compose your message and send directly via Email or WhatsApp — no server lag.</p>
 
             <div class="form-group">
               <label for="senderName">Your Name</label>
-              <input type="text" id="senderName" name="senderName" placeholder="e.g. Ali Hassan" required />
+              <input type="text" id="senderName" name="name" placeholder="e.g. Ali Hassan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" name="email" placeholder="e.g. ali@example.com" required />
             </div>
 
             <div class="form-group">
@@ -670,11 +680,11 @@
 
             <div class="form-group">
               <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Tell me about your project, idea, or opportunity..." required></textarea>
+              <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about your project, idea, or opportunity..." required></textarea>
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Send via Email</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn">Send via Email</button>
               <button type="button" class="btn btn-secondary" id="sendWhatsAppBtn">Send via WhatsApp</button>
               <button type="button" class="copy-btn" id="copyMessageBtn">Copy Text</button>
             </div>
