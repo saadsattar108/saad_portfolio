@@ -48,25 +48,46 @@
         setMenuOpen(false);
       }
     });
+
+    document.addEventListener('click', (event) => {
+      if (!navMenu.classList.contains('open')) return;
+      if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
   }
 
   // Active nav link highlight on scroll
   const sections = document.querySelectorAll('main section[id]');
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+  }
+
   if (sections.length && 'IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
+            setActiveNav(entry.target.getAttribute('id'));
           }
         });
       },
       { rootMargin: '-40% 0px -50% 0px' }
     );
     sections.forEach((section) => navObserver.observe(section));
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          const lastSection = sections[sections.length - 1];
+          if (lastSection) setActiveNav(lastSection.getAttribute('id'));
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Progressive scroll-reveal
@@ -130,21 +151,31 @@
   }
 
   // Interactive Zynbox feature preview tabs
-  const zynTabs = document.querySelectorAll('[data-zyn-tab]');
+  const zynTabs = Array.from(document.querySelectorAll('[data-zyn-tab]'));
   const zynPanels = document.querySelectorAll('[data-zyn-panel]');
-  zynTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.getAttribute('data-zyn-tab');
-      zynTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      zynPanels.forEach((panel) => {
-        const match = panel.getAttribute('data-zyn-panel') === target;
-        panel.hidden = !match;
-        panel.classList.toggle('active', match);
-      });
+  function activateZynTab(tab) {
+    const target = tab.getAttribute('data-zyn-tab');
+    zynTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    zynPanels.forEach((panel) => {
+      const match = panel.getAttribute('data-zyn-panel') === target;
+      panel.hidden = !match;
+      panel.classList.toggle('active', match);
+    });
+  }
+
+  zynTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateZynTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      const next = zynTabs[(index + delta + zynTabs.length) % zynTabs.length];
+      activateZynTab(next);
+      next.focus();
     });
   });
 
@@ -163,7 +194,10 @@
     helper.select();
     const ok = document.execCommand('copy');
     document.body.removeChild(helper);
-    return ok;
+    if (!ok) {
+      throw new Error('Clipboard copy failed');
+    }
+    return true;
   }
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {

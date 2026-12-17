@@ -23,13 +23,13 @@
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
+<body id="top">
   <!-- Subtle Cyber Background Canvas & Grid -->
   <canvas id="cyberCanvas" class="cyber-canvas" aria-hidden="true"></canvas>
   <div class="cyber-grid-overlay" aria-hidden="true"></div>
 
   <!-- Navigation -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="nav-container" aria-label="Primary Navigation">
       <a href="#home" class="brand-logo" aria-label="Muhammad Saad Sattar Home">
         <span class="brand-prompt">&gt;_</span>
@@ -435,12 +435,12 @@
                 </div>
 
                 <div class="app-tabs" role="tablist" aria-label="Zynbox Feature Preview">
-                  <button type="button" class="app-tab active" role="tab" aria-selected="true" data-zyn-tab="downloader">Downloader</button>
-                  <button type="button" class="app-tab" role="tab" aria-selected="false" data-zyn-tab="speedometer">Speed</button>
-                  <button type="button" class="app-tab" role="tab" aria-selected="false" data-zyn-tab="whatsapp">WA Status</button>
+                  <button type="button" id="zyn-tab-downloader" class="app-tab active" role="tab" aria-selected="true" aria-controls="zyn-panel-downloader" data-zyn-tab="downloader">Downloader</button>
+                  <button type="button" id="zyn-tab-speedometer" class="app-tab" role="tab" aria-selected="false" aria-controls="zyn-panel-speedometer" data-zyn-tab="speedometer">Speed</button>
+                  <button type="button" id="zyn-tab-whatsapp" class="app-tab" role="tab" aria-selected="false" aria-controls="zyn-panel-whatsapp" data-zyn-tab="whatsapp">WA Status</button>
                 </div>
 
-                <div class="app-panel active" data-zyn-panel="downloader">
+                <div id="zyn-panel-downloader" class="app-panel active" role="tabpanel" aria-labelledby="zyn-tab-downloader" data-zyn-panel="downloader">
                   <div class="mock-card">
                     <span class="mock-badge mono">NO WATERMARK</span>
                     <h5>Social Media Saver</h5>
@@ -453,7 +453,7 @@
                   </div>
                 </div>
 
-                <div class="app-panel" data-zyn-panel="speedometer" hidden>
+                <div id="zyn-panel-speedometer" class="app-panel" role="tabpanel" aria-labelledby="zyn-tab-speedometer" data-zyn-panel="speedometer" hidden>
                   <div class="mock-card speed-card">
                     <span class="mock-badge mono">LIVE TELEMETRY</span>
                     <div class="speed-gauge">
@@ -464,7 +464,7 @@
                   </div>
                 </div>
 
-                <div class="app-panel" data-zyn-panel="whatsapp" hidden>
+                <div id="zyn-panel-whatsapp" class="app-panel" role="tabpanel" aria-labelledby="zyn-tab-whatsapp" data-zyn-panel="whatsapp" hidden>
                   <div class="mock-card">
                     <span class="mock-badge mono">STATUS VAULT</span>
                     <h5>WhatsApp Status Saver</h5>
