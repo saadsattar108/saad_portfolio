@@ -2,6 +2,8 @@
 
 Modern, fast, responsive, cybersecurity-inspired developer portfolio for **Muhammad Saad Sattar** — BS Cybersecurity student at **The Islamia University of Bahawalpur (IUB)** and **Flutter (Dart)** Developer.
 
+**Live Portfolio:** [https://saadsattar108.github.io/saad_portfolio/](https://saadsattar108.github.io/saad_portfolio/)
+
 ## Highlights
 
 - **Hero & Identity:** Terminal-inspired cyber aesthetic featuring profile photo (`saad.jpeg`), role cycler, and direct quick links.
