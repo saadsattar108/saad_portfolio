@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Muhammad Saad Sattar — BS Cybersecurity student at The Islamia University of Bahawalpur (IUB) and Flutter (Dart) mobile app developer. Creator of Zynbox." />
+  <meta name="theme-color" content="#060b14" />
+  <title>Muhammad Saad Sattar | Cybersecurity &amp; Flutter Developer</title>
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Muhammad Saad Sattar | Cybersecurity &amp; Flutter Developer" />
+  <meta property="og:description" content="BS Cybersecurity student at IUB &amp; Flutter (Dart) Developer. Creator of Zynbox." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./saad.jpeg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060b14'/%3E%3Cpath d='M32 8L52 16V31C52 43.5 43.4 53.7 32 57C20.6 53.7 12 43.5 12 31V16L32 8Z' fill='none' stroke='%2300e5ff' stroke-width='3.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='monospace' font-size='18' font-weight='bold' fill='%2310b981'%3EMS%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle Cyber Background Canvas & Grid -->
+  <canvas id="cyberCanvas" class="cyber-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Muhammad Saad Sattar Home">
+        <span class="brand-prompt">&gt;_</span>
+        <span class="brand-name">saad<span class="accent-cyan">.sec</span></span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">BS CYBERSECURITY @ IUB // FLUTTER DEV</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Muhammad Saad Sattar</span>
+          </h1>
+
+          <div class="hero-role" aria-live="polite">
+            <span class="mono role-prefix">$ role --current:</span>
+            <span class="role-typed" id="roleTyped">BS Cybersecurity Student &amp; Flutter/Dart Developer</span>
+            <span class="cursor-blink" aria-hidden="true">_</span>
+          </div>
+
+          <p class="hero-description">
+            Pursuing <strong>BS Cybersecurity</strong> at The Islamia University of Bahawalpur (IUB) while engineering fast, sleek, and security-conscious cross-platform mobile applications with <strong>Flutter &amp; Dart</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+              <span>View Projects</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social Links">
+            <a href="https://github.com/saadsattar108" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub Profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-saad-sattar-4410a8402?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn Profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://wa.me/923082334744" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="WhatsApp Chat">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m5.81 13.94c-.25.7-1.43 1.34-1.99 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.82 2.05.97.3.15.5.22.57.35.08.13.08.73-.17 1.43z" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:saadsattar925@gmail.com" class="social-chip" aria-label="Send Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="cyber-avatar-frame">
+            <div class="frame-corner corner-tl" aria-hidden="true"></div>
+            <div class="frame-corner corner-tr" aria-hidden="true"></div>
+            <div class="frame-corner corner-bl" aria-hidden="true"></div>
+            <div class="frame-corner corner-br" aria-hidden="true"></div>
+
+            <div class="avatar-glow" aria-hidden="true"></div>
+            <div class="avatar-image-wrap">
+              <img
+                src="./saad.jpeg"
+                alt="Portrait of Muhammad Saad Sattar, BS Cybersecurity Student and Flutter Developer"
+                class="avatar-img"
+                width="420"
+                height="500"
+              />
+              <div class="avatar-scanline" aria-hidden="true"></div>
+            </div>
+
+            <div class="floating-badge badge-top">
+              <span class="badge-dot emerald"></span>
+              <span class="mono">FLUTTER // DART</span>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <span class="badge-dot cyan"></span>
+              <span class="mono">CYBERSECURITY @ IUB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About & Education Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">01 // ABOUT &amp; EDUCATION</span>
+          <h2 class="section-title">Security Mindset Meets Mobile Craft</h2>
+          <p class="section-subtitle">
+            Building reliable, user-friendly Flutter applications grounded in strong cybersecurity fundamentals.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card reveal">
+            <h3 class="card-heading">Who I Am</h3>
+            <p class="body-text">
+              I'm <strong>Muhammad Saad Sattar</strong>, a dedicated mobile developer and cybersecurity undergraduate at <strong>The Islamia University of Bahawalpur (IUB)</strong>. My focus sits at the intersection of <strong>Cybersecurity</strong> and <strong>Flutter (Dart)</strong> engineering.
+            </p>
+            <p class="body-text">
+              Whether I'm designing smooth, responsive mobile interfaces or analyzing how software handles data, permissions, and network traffic, I believe great apps should be both effortless to use and resilient by design.
+            </p>
+
+            <div class="education-block">
+              <div class="edu-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="edu-details">
+                <span class="edu-label mono">UNDERGRADUATE DEGREE</span>
+                <h4>Bachelor of Science in Cybersecurity (BS Cybersecurity)</h4>
+                <p>The Islamia University of Bahawalpur (IUB)</p>
+                <div class="edu-tags">
+                  <span>Network Security</span>
+                  <span>Secure Mobile Apps</span>
+                  <span>Threat Analysis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal Info Card -->
+          <div class="terminal-card reveal" aria-label="Developer Profile Terminal Summary">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title mono">saad@iub-cybersec:~</span>
+            </div>
+            <div class="terminal-body mono">
+              <div class="term-line">
+                <span class="prompt">$</span> <span class="cmd">whoami</span>
+              </div>
+              <div class="term-output">muhammad_saad_sattar</div>
+
+              <div class="term-line">
+                <span class="prompt">$</span> <span class="cmd">cat profile.json</span>
+              </div>
+              <pre class="term-json">{
+  "degree": "BS Cybersecurity",
+  "university": "IUB, Bahawalpur",
+  "primary_stack": ["Flutter", "Dart"],
+  "focus": [
+    "Secure Mobile Engineering",
+    "Cybersecurity Fundamentals",
+    "High-Utility Android/iOS Apps"
+  ],
+  "flagship_app": "Zynbox"
+}</pre>
+
+              <div class="term-line">
+                <span class="prompt">$</span> <span class="cmd">echo $STATUS</span>
+              </div>
+              <div class="term-output accent-emerald">Open to internships, freelance apps &amp; security collabs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">02 // TECHNICAL ARSENAL</span>
+          <h2 class="section-title">Skills &amp; Core Technologies</h2>
+          <p class="section-subtitle">
+            Combining cross-platform mobile development fluency with security-first practices.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Flutter & Mobile -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+              <div>
+                <span class="mono skill-cat">MOBILE ENGINEERING</span>
+                <h3>Flutter &amp; Dart Development</h3>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Building native-feeling, responsive mobile applications from a single codebase with smooth animations and clean architecture.
+            </p>
+            <ul class="skill-tags">
+              <li>Flutter SDK</li>
+              <li>Dart</li>
+              <li>Responsive UI / Material 3</li>
+              <li>State Management</li>
+              <li>Media &amp; File Handling</li>
+              <li>Device Sensors &amp; GPS</li>
+              <li>REST API Integration</li>
+            </ul>
+          </article>
+
+          <!-- Cybersecurity -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <span class="mono skill-cat">SECURITY FOUNDATIONS</span>
+                <h3>Cybersecurity &amp; Secure Coding</h3>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Applying academic and practical security principles to protect user privacy, local storage, and application attack surfaces.
+            </p>
+            <ul class="skill-tags">
+              <li>Cybersecurity Fundamentals</li>
+              <li>Network Security</li>
+              <li>OWASP Mobile Awareness</li>
+              <li>Secure Input &amp; Storage</li>
+              <li>Privacy-First Design</li>
+              <li>Linux &amp; CLI Tooling</li>
+              <li>Vulnerability Analysis</li>
+            </ul>
+          </article>
+
+          <!-- Tools & Workflow -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <div>
+                <span class="mono skill-cat">DEV WORKFLOW</span>
+                <h3>Version Control &amp; Tooling</h3>
+              </div>
+            </div>
+            <p class="skill-desc">
+              Maintaining clean repositories, debugging efficiently, and shipping maintainable code using industry-standard developer tools.
+            </p>
+            <ul class="skill-tags">
+              <li>Git &amp; GitHub</li>
+              <li>Android Studio</li>
+              <li>VS Code</li>
+              <li>Clean Code &amp; Modularization</li>
+              <li>Performance Profiling</li>
+              <li>APK Release Builds</li>
+              <li>Web Basics (HTML/CSS/JS)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Showcase -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">03 // FEATURED WORK</span>
+          <h2 class="section-title">Projects Showcase</h2>
+          <p class="section-subtitle">
+            Highlighting my flagship Flutter utility suite alongside upcoming cybersecurity and mobile builds.
+          </p>
+        </div>
+
+        <!-- Featured Project: Zynbox -->
+        <article class="featured-project glass-card reveal" aria-labelledby="zynbox-title">
+          <div class="featured-info">
+            <div class="project-badges">
+              <span class="badge-featured mono">★ FEATURED PROJECT</span>
+              <span class="badge-stack mono">FLUTTER / DART</span>
+            </div>
+
+            <h3 id="zynbox-title" class="featured-title">Zynbox</h3>
+            <p class="featured-lead">
+              An all-in-one mobile utility application built with <strong>Flutter &amp; Dart</strong>, combining fast watermark-free social media downloads, real-time speed telemetry, and an instant WhatsApp status saver inside one clean, lightweight experience.
+            </p>
+
+            <div class="feature-breakdown">
+              <div class="feature-item">
+                <div class="feature-num mono">01</div>
+                <div>
+                  <h4>All-in-One Social Media Downloader (No Watermark)</h4>
+                  <p>Download videos and media cleanly across social platforms without intrusive watermarks, built for speed and simplicity.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-num mono">02</div>
+                <div>
+                  <h4>Built-in Speedometer</h4>
+                  <p>Real-time speed monitoring and crisp gauge/telemetry feedback integrated directly into the app toolkit.</p>
+                </div>
+              </div>
+
+              <div class="feature-item">
+                <div class="feature-num mono">03</div>
+                <div>
+                  <h4>WhatsApp Status Saver / Downloader</h4>
+                  <p>Browse, preview, and save WhatsApp photo and video statuses directly to local device storage with one tap.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-stack-row" aria-label="Zynbox Tech Stack">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Dart</span>
+              <span class="tech-pill">Media Downloader</span>
+              <span class="tech-pill">Speedometer / Sensors</span>
+              <span class="tech-pill">Local Storage</span>
+              <span class="tech-pill">Responsive UI</span>
+            </div>
+
+            <!--
+              TIP FOR SAAD: When you publish the dedicated Zynbox repo or APK release link,
+              replace the href below with your direct GitHub repository or APK release URL!
+            -->
+            <div class="project-actions">
+              <a href="https://github.com/saadsattar108?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+                <span>View on GitHub</span>
+              </a>
+              <a href="https://wa.me/923082334744?text=Hi%20Saad%2C%20I%27d%20like%20to%20see%20the%20Zynbox%20APK%20or%20demo!" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Request APK / Demo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Zynbox Phone Preview -->
+          <div class="featured-preview">
+            <div class="phone-mockup">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="app-topbar">
+                  <span class="app-brand">Zynbox</span>
+                  <span class="app-version mono">v1.0 • Flutter</span>
+                </div>
+
+                <div class="app-tabs" role="tablist" aria-label="Zynbox Feature Preview">
+                  <button type="button" class="app-tab active" role="tab" aria-selected="true" data-zyn-tab="downloader">Downloader</button>
+                  <button type="button" class="app-tab" role="tab" aria-selected="false" data-zyn-tab="speedometer">Speed</button>
+                  <button type="button" class="app-tab" role="tab" aria-selected="false" data-zyn-tab="whatsapp">WA Status</button>
+                </div>
+
+                <div class="app-panel active" data-zyn-panel="downloader">
+                  <div class="mock-card">
+                    <span class="mock-badge mono">NO WATERMARK</span>
+                    <h5>Social Media Saver</h5>
+                    <p>Paste a reel, short, or clip link to fetch clean HD media.</p>
+                    <div class="mock-input mono">https://social.app/reel/9481...</div>
+                    <div class="mock-progress">
+                      <div class="mock-progress-bar"></div>
+                    </div>
+                    <span class="mock-status mono">✓ Clean MP4 Ready (0 Watermarks)</span>
+                  </div>
+                </div>
+
+                <div class="app-panel" data-zyn-panel="speedometer" hidden>
+                  <div class="mock-card speed-card">
+                    <span class="mock-badge mono">LIVE TELEMETRY</span>
+                    <div class="speed-gauge">
+                      <span class="speed-val mono">64</span>
+                      <span class="speed-unit mono">km/h</span>
+                    </div>
+                    <p>Real-time speed gauge with peak &amp; average tracking.</p>
+                  </div>
+                </div>
+
+                <div class="app-panel" data-zyn-panel="whatsapp" hidden>
+                  <div class="mock-card">
+                    <span class="mock-badge mono">STATUS VAULT</span>
+                    <h5>WhatsApp Status Saver</h5>
+                    <p>Recent statuses detected locally for one-tap save.</p>
+                    <div class="status-tiles">
+                      <div class="status-tile">IMG_01.jpg</div>
+                      <div class="status-tile">VID_02.mp4</div>
+                      <div class="status-tile">IMG_03.jpg</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Upcoming / Expandable Project Placeholders -->
+        <!--
+          TIP FOR SAAD: Duplicate or edit these project-card blocks whenever you release new projects!
+        -->
+        <div class="projects-grid">
+          <article class="project-card glass-card placeholder-card reveal">
+            <div class="project-card-top">
+              <span class="project-type mono">CYBERSECURITY // IN PROGRESS</span>
+              <span class="status-tag mono">Upcoming</span>
+            </div>
+            <h3>Cybersecurity Audit &amp; Recon Toolkit</h3>
+            <p>
+              Dedicated slot for an upcoming security utility — such as a network port/header analyzer, password strength auditor, or OWASP mobile checklist tool built during BS Cybersecurity studies at IUB.
+            </p>
+            <div class="tech-stack-row">
+              <span class="tech-pill">Cybersecurity</span>
+              <span class="tech-pill">Networking</span>
+              <span class="tech-pill">CLI / Dart</span>
+            </div>
+            <div class="card-footer-link">
+              <a href="https://github.com/saadsattar108" target="_blank" rel="noopener noreferrer" class="text-link">
+                Follow progress on GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card glass-card placeholder-card reveal">
+            <div class="project-card-top">
+              <span class="project-type mono">FLUTTER // PLANNED</span>
+              <span class="status-tag mono">Upcoming</span>
+            </div>
+            <h3>Encrypted Mobile Vault / Utility App</h3>
+            <p>
+              Dedicated slot for a future privacy-focused Flutter application exploring local AES encryption, secure biometrics, and offline-first data protection for Android &amp; iOS.
+            </p>
+            <div class="tech-stack-row">
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">Dart</span>
+              <span class="tech-pill">App Security</span>
+            </div>
+            <div class="card-footer-link">
+              <a href="#contact" class="text-link">
+                Collaborate on a Flutter idea &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">04 // ESTABLISH CONNECTION</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Interested in Flutter app development, cybersecurity collaboration, or Zynbox? Reach out directly.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Cards -->
+          <div class="contact-channels reveal">
+            <div class="channel-card glass-card">
+              <div class="channel-info">
+                <span class="channel-label mono">DIRECT EMAIL</span>
+                <a href="mailto:saadsattar925@gmail.com" class="channel-value">saadsattar925@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="saadsattar925@gmail.com" data-label="Email" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <div class="channel-card glass-card">
+              <div class="channel-info">
+                <span class="channel-label mono">WHATSAPP</span>
+                <a href="https://wa.me/923082334744" target="_blank" rel="noopener noreferrer" class="channel-value">+92 308 2334744</a>
+              </div>
+              <div class="channel-actions">
+                <button type="button" class="copy-btn" data-copy="+923082334744" data-label="WhatsApp number" aria-label="Copy WhatsApp number">
+                  Copy
+                </button>
+                <a href="https://wa.me/923082334744" target="_blank" rel="noopener noreferrer" class="open-btn">Chat</a>
+              </div>
+            </div>
+
+            <div class="channel-card glass-card">
+              <div class="channel-info">
+                <span class="channel-label mono">GITHUB</span>
+                <a href="https://github.com/saadsattar108" target="_blank" rel="noopener noreferrer" class="channel-value">github.com/saadsattar108</a>
+              </div>
+              <a href="https://github.com/saadsattar108" target="_blank" rel="noopener noreferrer" class="open-btn">Visit</a>
+            </div>
+
+            <div class="channel-card glass-card">
+              <div class="channel-info">
+                <span class="channel-label mono">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/muhammad-saad-sattar-4410a8402?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="channel-value">Muhammad Saad Sattar</a>
+              </div>
+              <a href="https://www.linkedin.com/in/muhammad-saad-sattar-4410a8402?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="open-btn">Connect</a>
+            </div>
+          </div>
+
+          <!-- Client-Side Message Composer -->
+          <form class="contact-form glass-card reveal" id="contactForm" novalidate>
+            <h3 class="card-heading">Send a Quick Message</h3>
+            <p class="form-hint">Compose your message and send directly via Email or WhatsApp — no server lag.</p>
+
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="senderName" placeholder="e.g. Ali Hassan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderSubject">Subject</label>
+              <input type="text" id="senderSubject" name="senderSubject" placeholder="e.g. Flutter App / Cybersecurity Inquiry" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Tell me about your project, idea, or opportunity..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-send="email">Send via Email</button>
+              <button type="button" class="btn btn-secondary" id="sendWhatsAppBtn">Send via WhatsApp</button>
+              <button type="button" class="copy-btn" id="copyMessageBtn">Copy Text</button>
+            </div>
+            <p class="form-feedback mono" id="formFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono footer-copy">
+        &copy; <span id="currentYear">2026</span> Muhammad Saad Sattar &bull; BS Cybersecurity (IUB) &bull; Flutter Developer
+      </p>
+      <a href="#top" class="back-to-top mono">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

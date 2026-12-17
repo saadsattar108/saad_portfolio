@@ -1,0 +1,22 @@
+# OS & system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Editor & IDE folders
+.vscode/
+.idea/
+
+# Optional local tooling / build artifacts
+node_modules/
+dist/
+build/
+.env
+.env.*
